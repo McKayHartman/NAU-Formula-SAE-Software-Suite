@@ -4,12 +4,13 @@
 
 class VehicleDataWrapper {
 public:
-    VehicleDataWrapper();
-    ~VehicleDataWrapper();
-
-    VehicleData get_data();
+    VehicleData get_data() const;
     void publish_data(VehicleData new_data);
 private:
-    VehicleData current_data;
     std::mutex mutex;
+
+    ////////////// MUTEX PROTECTED DATA //////////////
+    VehicleData current_data;
+    std::condition_variable ready_to_read;
+    //////////////////////////////////////////////////
 };
