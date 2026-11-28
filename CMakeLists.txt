@@ -25,7 +25,6 @@ add_executable(CHIMERA
     src/main.cpp
     src/SocketVCANSender.cpp
     src/SocketCANReceiver.cpp
-    src/VehicleDataRingBuffer.cpp
     src/DashboardController.cpp)
 
 
