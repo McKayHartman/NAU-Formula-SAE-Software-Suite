@@ -15,6 +15,8 @@ FetchContent_Declare(
     GIT_TAG release/1
     SOURCE_SUBDIR api/cpp
 )
+set(SLINT_FEATURE_BACKEND_LINUXKMS ON CACHE BOOL "Enable LinuxKMS backend" FORCE)
+set(SLINT_FEATURE_RENDERER_SOFTWARE ON CACHE BOOL "Enable software renderer" FORCE)
 FetchContent_MakeAvailable(Slint)
 
 
