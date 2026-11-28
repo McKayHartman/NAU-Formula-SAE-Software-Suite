@@ -39,8 +39,11 @@ add_executable(CHIMERA
     src/DashboardController.cpp
 )
 
-
-
 slint_target_sources(CHIMERA UI/dashboard_UI.slint)
 target_link_libraries(CHIMERA PRIVATE Slint::Slint)
 
+option(BUILD_TESTING "Build unit tests" ON)
+if(BUILD_TESTING)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
