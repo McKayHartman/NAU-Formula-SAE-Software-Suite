@@ -29,7 +29,7 @@
     
 //     return 0;
 // }
-void ui(VehicleDataRingBuffer& buffer) {
+void ui(VehicleDataWrapper& vehicle_data) {
     auto dashboard = dashboard_Basic::create();
 
     int sim_RPM = 0;
@@ -41,7 +41,7 @@ void ui(VehicleDataRingBuffer& buffer) {
         std::chrono::milliseconds(50),
         [&]() {
             if (!buffer.is_empty()) {
-                sim_RPM = buffer.pop_front().rpm;
+                sim_RPM = vehicle_data.get_data().rpm;
                 dashboard->set_RPM(sim_RPM);
             }
         }

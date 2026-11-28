@@ -8,4 +8,4 @@
 #include "../build/dashboard_UI.h"
 
 
-void ui(VehicleDataRingBuffer& buffer);
+void ui(VehicleDataWrapper& vehicle_data);
