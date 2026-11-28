@@ -30,9 +30,9 @@ enum : uint8_t
 
 
 
-SocketCANReceiver::SocketCANReceiver(const std::string& interface_name, VehicleDataRingBuffer& buff) : 
+SocketCANReceiver::SocketCANReceiver(const std::string& interface_name, VehicleDataWrapper& vehicle_data) : 
     interface_name(interface_name),
-    buff(buff),
+    vehicle_data(vehicle_data),
     fd(-1)
 {
     fd = open_can_socket();
@@ -122,13 +122,7 @@ RecvStatus SocketCANReceiver::poll_data() {
         }
 
         if (byes_received == GOT_ALL) {
-            auto result = this->buff.push_back(current); // This line is commented out because the queue is not defined in this context
-            if(static_cast<int>(result) > 0) {
-                std::cout << "failed push_back()" << std::endl;
-            }
-            else {
-                int size = buff.get_size();
-            }
+            this->vehicle_data.publish_data(current);
             byes_received = 0;
             current = VehicleData{};
         }

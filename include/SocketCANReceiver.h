@@ -4,7 +4,7 @@
 #include <atomic>
 #include <string>
 #include <iostream>
-#include "VehicleDataRingBuffer.h"
+#include "VehicleDataWrapper.h"
 
 
 
@@ -19,7 +19,7 @@ enum class [[nodiscard]] RecvStatus {
 
 class SocketCANReceiver {
 public:
-    SocketCANReceiver(const std::string& interface_name, VehicleDataRingBuffer& buff);
+    SocketCANReceiver(const std::string& interface_name, VehicleDataWrapper& vehicle_data);
     ~SocketCANReceiver();
 
     int get_fd();
@@ -30,9 +30,7 @@ public:
 private:
     int fd = -1;
     std::string interface_name;
-    VehicleDataRingBuffer& buff;
-    
-    
+    VehicleDataWrapper& vehicle_data;
 };
 
 

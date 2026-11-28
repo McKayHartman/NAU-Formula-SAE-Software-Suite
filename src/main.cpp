@@ -7,19 +7,19 @@
 
 #include "../include/SocketVCANSender.h"
 #include "../include/SocketCANReceiver.h"
-#include "../include/VehicleDataRingBuffer.h"
+#include "../include/VehicleDataWrapper.h"
 #include "../include/DashboardController.h"
 
 int main() {
     std::cout << "Starting SocketCAN test..." << std::endl;
 
-    VehicleDataRingBuffer queue(10);
+    VehicleDataWrapper vehicle_data;
 
     SocketVCANSender send_socket;
     send_socket.create_socket();
 
     std::string interface_name = "vcan0";
-    SocketCANReceiver recv_socket(interface_name, queue);
+    SocketCANReceiver recv_socket(interface_name, vehicle_data);
 
     std::thread sender(
         &SocketVCANSender::send_can_frames,
@@ -32,7 +32,7 @@ int main() {
         &recv_socket
     );
 
-    ui(queue);
+    ui(vehicle_data);
 
     std::cout << "SocketCAN test complete." << std::endl;
 }
