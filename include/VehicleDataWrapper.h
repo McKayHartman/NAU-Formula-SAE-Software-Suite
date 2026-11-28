@@ -1,10 +1,13 @@
 #include "./VehicleData.h"
 
+#pragma once
+
 #include <mutex>
+#include <condition_variable>
 
 class VehicleDataWrapper {
 public:
-    VehicleData get_data() const;
+    VehicleData get_data();
     void publish_data(VehicleData new_data);
 private:
     std::mutex mutex;

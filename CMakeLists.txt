@@ -23,7 +23,7 @@ set(SLINT_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
     Slint
     GIT_REPOSITORY https://github.com/slint-ui/slint.git
-    GIT_TAG v1.9.2          # pin an exact release instead of release/1
+    GIT_TAG v1.17.1          # pin an exact release instead of release/1
     GIT_SHALLOW TRUE
     SOURCE_SUBDIR api/cpp
 )

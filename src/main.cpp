@@ -7,7 +7,7 @@
 
 #include "../include/SocketVCANSender.h"
 #include "../include/SocketCANReceiver.h"
-#include "../include/VehicleDataRingBuffer.h"
+#include "../include/VehicleDataWrapper.h"
 #include "../include/DashboardController.h"
 
 int main() {
