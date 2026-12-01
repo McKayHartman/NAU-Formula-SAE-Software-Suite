@@ -7,16 +7,18 @@ DashboardUI::DashboardUI(VehicleDataWrapper &Wrapper) : Wrapper_(Wrapper) {}
 void DashboardUI::run() {
     
     dashboard_ = new Fl_Double_Window(0,0, Constants::screen_res_w, Constants::screen_res_h);
-    rpm_ = new Fl_Output(0,0, Constants::screen_res_w / 7, Constants::screen_res_h * .9);
-    
-    rpm_->value("0");
-    
+    rpm_ = new Fl_Box(0,0, Constants::screen_res_w, Constants::screen_res_h);
+    rpm_->box(FL_FLAT_BOX);
+    rpm_->label("0");
+    rpm_->labelsize(Constants::screen_res_w / 7);
+    rpm_->labelfont(FL_HELVETICA_BOLD);
+    rpm_->align(FL_ALIGN_CENTER | FL_ALIGN_INSIDE);
     dashboard_->show();
 
 
     running_ = true;
     
-    Fl::add_timeout(1 / Constants::hertz, timer, this);
+    Fl::add_timeout(1.0 / Constants::hertz, timer, this);
 
     Fl::run();
 
@@ -35,9 +37,9 @@ void DashboardUI::update() {
 
     char i_to_s_buffer[32];
     snprintf(i_to_s_buffer, sizeof(i_to_s_buffer), "%d", RPM_data);
-    rpm_->value(i_to_s_buffer);
+    rpm_->copy_label(i_to_s_buffer);
 
-    Fl::repeat_timeout(1/ Constants::hertz, timer, this);
+    Fl::repeat_timeout(1.0 / Constants::hertz, timer, this);
 }
 
 void DashboardUI::stop() {
