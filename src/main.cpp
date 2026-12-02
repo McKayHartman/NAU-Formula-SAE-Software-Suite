@@ -32,7 +32,9 @@ int main() {
         &recv_socket
     );
 
-    ui(vehicle_data);
+    DashboardUI dash(vehicle_data);
+
+    dash.run();
 
     std::cout << "SocketCAN test complete." << std::endl;
 }

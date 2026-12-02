@@ -15,14 +15,6 @@ cmake ..
 
 make
 ```
-## Windows(?):
-```
-mkdir build
-
-cmake ..
-
-cmake --build build
-```
 
 ## Style guide
 **Inspired by NASA's Power of 10 Style Guide**
