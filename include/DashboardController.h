@@ -5,6 +5,7 @@
 #include <Fl/Fl.H>
 #include <Fl/Fl_Double_Window.H>
 #include <Fl/Fl_Box.H>
+#include <Fl/Fl_Progress.H>
 
 namespace Constants {
     inline constexpr int hertz {20};
@@ -25,7 +26,9 @@ class DashboardUI {
 
         Fl_Double_Window *dashboard_{nullptr};
         Fl_Box *rpm_{nullptr};
-
+        Fl_Box *gearpos_{nullptr};
+        Fl_Box *speed_{nullptr};
+        Fl_Progress *rpmbar_{nullptr};
         static void timer(void* userdata);
 
         void update();
